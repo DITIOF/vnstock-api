@@ -89,7 +89,7 @@ async def get_stock_data(symbol: str):
         row = trading_data.iloc[0]
         
         # Parse price data
-        current_price = float(row.get('close', 0) or row.get('match_price', 0) or 0)
+        current_price = float(row.get('match_price', 0) or row.get('close', 0) or 0)
         open_price = float(row.get('open', 0) or row.get('ref_price', 0) or 0)
         high_price = float(row.get('high', 0) or 0)
         low_price = float(row.get('low', 0) or 0)
